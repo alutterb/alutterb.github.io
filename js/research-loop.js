@@ -12,6 +12,15 @@ const LOOPS = [
         raw: "https://raw.githubusercontent.com/alutterb/research-evaluation/loop-progress/",
         blob: "https://github.com/alutterb/research-evaluation/blob/loop-progress/",
     },
+    {
+        title: "The solution space of LLMs",
+        summary: "This loop asks whether there are problems in math and machine learning that humans can solve but LLMs cannot. "
+            + "Fable 5.2 (max effort) writes the research one chunk at a time, and Gemini 4 Neon (xhigh) scores each chunk out of 100: "
+            + "90 or higher passes, anything lower goes back for revision.",
+        repoUrl: "https://github.com/alutterb/llm-solution-space",
+        raw: "https://raw.githubusercontent.com/alutterb/llm-solution-space/loop-progress/",
+        blob: "https://github.com/alutterb/llm-solution-space/blob/loop-progress/",
+    },
 ];
 const PASS = 90;
 
