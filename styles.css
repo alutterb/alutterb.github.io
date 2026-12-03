@@ -538,3 +538,113 @@ html {
     padding-left: 12px;
     border-left: 3px dotted #7FCCFF;
 }
+
+/* Research loop timeline (research-loop.html) */
+.loop-timeline {
+    list-style: none;
+    margin: 14px 0 0 0;
+    padding: 0 0 0 18px;
+    border-left: 3px dotted #7FCCFF;
+}
+.loop-milestone {
+    position: relative;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    border: 2px solid #BFE8FF;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.97);
+}
+.loop-milestone::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 14px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    background: #7FCCFF;
+}
+.loop-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+}
+.loop-date {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    color: #336699;
+}
+.loop-title {
+    flex: 1 1 200px;
+    margin: 0;
+    font-size: 18px;
+    color: #0066CC;
+}
+.loop-score {
+    font-weight: bold;
+    font-size: 15px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 2px solid #7FCCFF;
+    background: #ffffff;
+    color: #003366;
+}
+.loop-score.is-pass {
+    border-color: #2e8b57;
+    background: #e3f8ea;
+    color: #1d6b3f;
+}
+.loop-score.is-fail {
+    border-color: #993333;
+    background: #fbeaea;
+    color: #993333;
+}
+.loop-meter {
+    position: relative;
+    height: 8px;
+    margin: 8px 0 4px 0;
+    border-radius: 4px;
+    background: #E3F6FF;
+}
+.loop-meter::after {
+    content: "";
+    position: absolute;
+    left: 90%;
+    top: -3px;
+    width: 2px;
+    height: 14px;
+    background: #003366;
+}
+.loop-meter-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 4px;
+    background: #7FCCFF;
+}
+.loop-meter-fill.is-pass {
+    background: #2e8b57;
+}
+.loop-meter-fill.is-fail {
+    background: #993333;
+}
+.loop-summary {
+    margin: 6px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.loop-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    font-size: 14px;
+}
+.loop-rounds {
+    color: #336699;
+}
+.loop-foot a {
+    color: #0066CC;
+    font-weight: bold;
+}
