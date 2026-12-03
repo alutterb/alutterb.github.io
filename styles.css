@@ -513,11 +513,15 @@ html {
     scroll-margin-top: 12px;
 }
 .thread-history,
-.feed-composer-details {
+.feed-composer-details,
+.loop-project,
+.loop-history {
     margin-top: 16px;
 }
 .thread-history > summary,
-.feed-composer-details > summary {
+.feed-composer-details > summary,
+.loop-project > summary,
+.loop-history > summary {
     cursor: pointer;
     font-weight: bold;
     color: #0066CC;
@@ -526,11 +530,15 @@ html {
     background: linear-gradient(180deg, #e8f8ff 0%, #c8ecff 100%);
 }
 .thread-history > summary:hover,
-.feed-composer-details > summary:hover {
+.feed-composer-details > summary:hover,
+.loop-project > summary:hover,
+.loop-history > summary:hover {
     background: linear-gradient(180deg, #f4fcff 0%, #d8f2ff 100%);
 }
 .thread-history[open] > summary,
-.feed-composer-details[open] > summary {
+.feed-composer-details[open] > summary,
+.loop-project[open] > summary,
+.loop-history[open] > summary {
     border-style: inset;
     margin-bottom: 14px;
 }

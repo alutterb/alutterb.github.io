@@ -1,8 +1,18 @@
-// Research loop milestones, read from the public loop-progress branch.
+// The auto research loops, each with its milestones read from a public repo branch.
 // Everything fetched is written by a model, so it only ever goes in as text.
+// To show another loop, add one entry here.
 
-const RAW = "https://raw.githubusercontent.com/alutterb/research-evaluation/loop-progress/";
-const BLOB = "https://github.com/alutterb/research-evaluation/blob/loop-progress/";
+const LOOPS = [
+    {
+        title: "Research in the AI world",
+        summary: "This loop asks how research should be conducted in the age of AI to maximize human prestige and economic viability. "
+            + "Fable 5.2 (max effort) writes the research one chunk at a time, and Gemini 4 Neon (xhigh) scores each chunk out of 100: "
+            + "90 or higher passes, anything lower goes back for revision.",
+        repoUrl: "https://github.com/alutterb/research-evaluation",
+        raw: "https://raw.githubusercontent.com/alutterb/research-evaluation/loop-progress/",
+        blob: "https://github.com/alutterb/research-evaluation/blob/loop-progress/",
+    },
+];
 const PASS = 90;
 
 // A path is only turned into a link or fetched if it stays inside the repo.
@@ -20,18 +30,18 @@ function addText(parent, tag, className, text) {
     return el;
 }
 
-function addLink(parent, label, path) {
+function addLink(parent, label, blob, path) {
     if (!isRepoPath(path)) return;
     const a = document.createElement("a");
-    a.href = BLOB + path;
+    a.href = blob + path;
     a.textContent = label;
     parent.appendChild(a);
 }
 
 // The score is the reviewer's own: the review file's final line, "SCORE: <0-100>".
-async function fetchScore(reviewPath) {
+async function fetchScore(raw, reviewPath) {
     if (!isRepoPath(reviewPath)) return null;
-    const text = await (await fetch(RAW + reviewPath)).text();
+    const text = await (await fetch(raw + reviewPath)).text();
     const lines = text.trim().split("\n");
     const match = /^SCORE:\s*(\d{1,3})$/.exec(lines[lines.length - 1].trim());
     if (!match) return null;
@@ -39,15 +49,15 @@ async function fetchScore(reviewPath) {
     return score <= 100 ? score : null;
 }
 
-async function showMilestones() {
-    const list = document.getElementById("loop-milestones");
-    const res = await fetch(RAW + "milestones.json");
+async function showMilestones(loop, list, empty, historySummary) {
+    const res = await fetch(loop.raw + "milestones.json");
     if (!res.ok && res.status !== 404) throw new Error("milestones.json: HTTP " + res.status);
     const milestones = res.ok ? await res.json() : [];
     if (milestones.length === 0) {
-        document.getElementById("loop-empty").hidden = false;
+        empty.hidden = false;
         return;
     }
+    historySummary.textContent = "History (" + milestones.length + (milestones.length === 1 ? " milestone)" : " milestones)");
 
     for (const m of milestones) {
         const item = document.createElement("li");
@@ -73,13 +83,13 @@ async function showMilestones() {
         const foot = document.createElement("p");
         foot.className = "loop-foot";
         addText(foot, "span", "loop-rounds", m.rounds + (m.rounds === 1 ? " review round" : " review rounds"));
-        addLink(foot, "Read the chunk", m.chunk);
-        addLink(foot, "Read the review", m.review);
+        addLink(foot, "Read the chunk", loop.blob, m.chunk);
+        addLink(foot, "Read the review", loop.blob, m.review);
         item.appendChild(foot);
 
         list.appendChild(item);
 
-        const score = await fetchScore(m.review);
+        const score = await fetchScore(loop.raw, m.review);
         if (score === null) {
             badge.textContent = "no score";
             continue;
@@ -92,4 +102,28 @@ async function showMilestones() {
     }
 }
 
-showMilestones();
+// One collapsible section per loop; the milestone history is a collapsible section inside it.
+for (const loop of LOOPS) {
+    const project = document.createElement("details");
+    project.className = "loop-project";
+    project.open = true;
+    addText(project, "summary", "loop-project-summary", loop.title);
+
+    addText(project, "p", "loop-project-text", loop.summary);
+    const repo = addText(project, "p", "loop-project-text", "Repo: ");
+    const repoLink = document.createElement("a");
+    repoLink.href = loop.repoUrl;
+    repoLink.textContent = loop.repoUrl.replace("https://github.com/", "");
+    repo.appendChild(repoLink);
+
+    const history = document.createElement("details");
+    history.className = "loop-history";
+    const historySummary = addText(history, "summary", "loop-history-summary", "History");
+    const empty = addText(history, "p", "blog-empty", "The loop has not published a milestone yet.");
+    empty.hidden = true;
+    const list = addText(history, "ol", "loop-timeline", "");
+    project.appendChild(history);
+
+    document.getElementById("loops").appendChild(project);
+    showMilestones(loop, list, empty, historySummary);
+}
