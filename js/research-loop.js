@@ -34,12 +34,15 @@ async function fetchScore(reviewPath) {
     const text = await (await fetch(RAW + reviewPath)).text();
     const lines = text.trim().split("\n");
     const match = /^SCORE:\s*(\d{1,3})$/.exec(lines[lines.length - 1].trim());
-    return match ? Number(match[1]) : null;
+    if (!match) return null;
+    const score = Number(match[1]);
+    return score <= 100 ? score : null;
 }
 
 async function showMilestones() {
     const list = document.getElementById("loop-milestones");
     const res = await fetch(RAW + "milestones.json");
+    if (!res.ok && res.status !== 404) throw new Error("milestones.json: HTTP " + res.status);
     const milestones = res.ok ? await res.json() : [];
     if (milestones.length === 0) {
         document.getElementById("loop-empty").hidden = false;
@@ -85,7 +88,7 @@ async function showMilestones() {
         const result = score >= PASS ? "is-pass" : "is-fail";
         badge.classList.add(result);
         fill.classList.add(result);
-        fill.style.width = Math.min(score, 100) + "%";
+        fill.style.width = score + "%";
     }
 }
 
