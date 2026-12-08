@@ -9,7 +9,6 @@ layout: none
     <title>Austin Lutterbach</title>
     <script>
         if (location.hash === "#research") location.replace("blog.html");
-        else if (location.hash === "#mtg") location.replace("mtg.html");
         else if (location.hash.indexOf("#post-") === 0) location.replace("blog.html" + location.hash);
     </script>
     <link rel="stylesheet" href="styles.css">
@@ -21,12 +20,11 @@ layout: none
         <h1>My Stuff</h1>
     </header>
 
-    <marquee behavior="alternate" scrollamount="6">Machine Learning • Research • 中文 • Maths • MTG</marquee>
+    <marquee behavior="alternate" scrollamount="6">Machine Learning • Research • 中文 • Maths</marquee>
 
     <nav aria-label="Site">
         <a href="index.html" aria-current="page">Home</a>
         <a href="blog.html">Blog Posts</a>
-        <a href="mtg.html">Magic: The Gathering</a>
         <a href="research-loop.html">Research Loop</a>
     </nav>
 
