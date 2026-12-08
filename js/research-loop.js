@@ -21,6 +21,15 @@ const LOOPS = [
         raw: "https://raw.githubusercontent.com/alutterb/llm-solution-space/loop-progress/",
         blob: "https://github.com/alutterb/llm-solution-space/blob/loop-progress/",
     },
+    {
+        title: "The manifold hypothesis",
+        summary: "This loop asks whether the manifold hypothesis can be stated precisely and then proved or disproved, with every mathematical step checked in Lean. "
+            + "Fable 5.2 (max effort) writes the research one chunk at a time, and Opus 5.5 (max effort) scores each chunk out of 100: "
+            + "90 or higher passes, anything lower goes back for revision.",
+        repoUrl: "https://github.com/alutterb/manifold-hypothesis",
+        raw: "https://raw.githubusercontent.com/alutterb/manifold-hypothesis/loop-progress/",
+        blob: "https://github.com/alutterb/manifold-hypothesis/blob/loop-progress/",
+    },
 ];
 const PASS = 90;
 
