@@ -30,6 +30,15 @@ const LOOPS = [
         raw: "https://raw.githubusercontent.com/alutterb/manifold-hypothesis/loop-progress/",
         blob: "https://github.com/alutterb/manifold-hypothesis/blob/loop-progress/",
     },
+    {
+        title: "Amplifier or equalizer",
+        summary: "This loop asks whether frontier AI models amplify research expertise or equalize who can contribute, using a small model checked in Lean and public publication data. "
+            + "Fable 5.2 (max effort) writes the research one chunk at a time, and Gemini 4 Neon (xhigh effort) scores each chunk out of 100: "
+            + "90 or higher passes, anything lower goes back for revision.",
+        repoUrl: "https://github.com/alutterb/amplify-or-equalize",
+        raw: "https://raw.githubusercontent.com/alutterb/amplify-or-equalize/loop-progress/",
+        blob: "https://github.com/alutterb/amplify-or-equalize/blob/loop-progress/",
+    },
 ];
 const PASS = 90;
 
