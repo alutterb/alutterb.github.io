@@ -17,7 +17,7 @@ posts.sort((a, b) => b.date.localeCompare(a.date));
 
 const entries = posts.map((post) => {
   const link = `${SITE}/blog.html#post-${post.id}`;
-  const date = `${post.date}T00:00:00Z`;
+  const date = `${post.date}T12:00:00Z`;
   return `  <entry>
     <title>${escapeXml(post.title)}</title>
     <link href="${link}"/>
@@ -35,7 +35,7 @@ const feed = `<?xml version="1.0" encoding="utf-8"?>
   <link href="${SITE}/blog.html"/>
   <link rel="self" href="${SITE}/feed.xml"/>
   <id>${SITE}/blog.html</id>
-  <updated>${posts.length ? `${posts[0].date}T00:00:00Z` : "1970-01-01T00:00:00Z"}</updated>
+  <updated>${posts.length ? `${posts[0].date}T12:00:00Z` : "1970-01-01T00:00:00Z"}</updated>
   <author><name>${AUTHOR}</name></author>
 ${entries.join("\n")}
 </feed>

@@ -1,6 +1,7 @@
 // Posts new items from the feeds listed in feeds.txt to Discord. Run from the repo root.
 // Items already shared are recorded in feed-state.json so each is posted once.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { setTimeout as sleep } from "node:timers/promises";
 
 const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
 if (!webhookUrl) {
@@ -10,6 +11,8 @@ if (!webhookUrl) {
 
 const FIRST_RUN_DAYS = 7;
 const SUMMARY_LENGTH = 300;
+// Spaces posts out to stay under Discord's webhook rate limits.
+const POST_INTERVAL_MS = 2000;
 
 const feedUrls = readFileSync("feeds.txt", "utf8")
   .split("\n")
@@ -39,36 +42,48 @@ function tagText(xml, tag) {
   return cdata ? cdata[1].trim() : decodeEntities(match[1]).trim();
 }
 
-function itemLink(item) {
-  const atomLink = item.match(/<link\b[^>]*\bhref="([^"]+)"/);
-  return atomLink ? decodeEntities(atomLink[1]) : tagText(item, "link");
+// RSS gives the link as element text; Atom gives it as the href of the rel="alternate" (or rel-less) <link>.
+function itemLink(item, isAtom) {
+  if (!isAtom) return tagText(item, "link");
+  const alternate = (item.match(/<link\b[^>]*>/g) || []).find(
+    (tag) => !/\brel=/.test(tag) || /\brel=("|')alternate\1/.test(tag)
+  );
+  const href = alternate && alternate.match(/\bhref=("|')(.*?)\1/);
+  return href ? decodeEntities(href[2]) : "";
 }
 
-function plainText(html) {
-  return decodeEntities(html.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+// Text of the first <tag> on one line. RSS fields may hold HTML; Atom fields hold HTML only with type="html" or "xhtml".
+function plainText(xml, tag, isAtom) {
+  const text = tagText(xml, tag);
+  const openTag = xml.match(new RegExp(`<${tag}(?:\\s[^>]*)?>`));
+  const isHtml = !isAtom || /\btype=("|')x?html\1/.test(openTag ? openTag[0] : "");
+  return (isHtml ? decodeEntities(text.replace(/<[^>]*>/g, " ")) : text).replace(/\s+/g, " ").trim();
 }
 
 // Handles RSS 2.0 (<item>) and Atom (<entry>).
 function parseFeed(xml) {
-  const itemTag = xml.includes("<entry") ? "entry" : "item";
+  const isAtom = xml.includes("<entry");
+  const itemTag = isAtom ? "entry" : "item";
   const itemPattern = new RegExp(`<${itemTag}[\\s>][\\s\\S]*?</${itemTag}>`, "g");
   const feedHead = xml.split(`<${itemTag}`)[0];
-  const feedTitle = plainText(tagText(feedHead, "title"));
+  const feedTitle = plainText(feedHead, "title", isAtom);
 
   const items = (xml.match(itemPattern) || []).map((item) => {
-    const link = itemLink(item);
+    const link = itemLink(item, isAtom);
     const date = new Date(
       tagText(item, "published") || tagText(item, "pubDate") || tagText(item, "updated")
     );
-    const author = tagText(item, "name") || tagText(item, "dc:creator") || tagText(item, "author");
-    const text = tagText(item, "content") || tagText(item, "description") || tagText(item, "summary");
+    const author =
+      plainText(item, "name", isAtom) || plainText(item, "dc:creator", isAtom) || plainText(item, "author", isAtom);
+    const text =
+      plainText(item, "content", isAtom) || plainText(item, "description", isAtom) || plainText(item, "summary", isAtom);
     return {
       id: tagText(item, "guid") || tagText(item, "id") || link,
-      title: plainText(tagText(item, "title")),
+      title: plainText(item, "title", isAtom),
       link,
       date,
-      author: plainText(author) || feedTitle,
-      summary: plainText(text).slice(0, SUMMARY_LENGTH),
+      author: author || feedTitle,
+      summary: text.slice(0, SUMMARY_LENGTH),
     };
   });
   return items;
@@ -76,12 +91,13 @@ function parseFeed(xml) {
 
 async function postToDiscord(item) {
   const embed = {
-    title: item.title,
+    title: item.title.slice(0, 256),
     url: item.link,
-    author: { name: item.author },
+    author: item.author ? { name: item.author } : undefined,
     description: item.summary,
-    timestamp: item.date.toISOString(),
+    timestamp: isNaN(item.date) ? undefined : item.date.toISOString(),
   };
+  await sleep(POST_INTERVAL_MS);
   const response = await fetch(webhookUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -107,19 +123,22 @@ for (const feedUrl of feedUrls) {
     const seen = state[feedUrl] || [];
     const cutoff = Date.now() - FIRST_RUN_DAYS * 24 * 60 * 60 * 1000;
     const unseen = items.filter((item) => !seen.includes(item.id));
-    unseen.sort((a, b) => a.date - b.date);
+    unseen.sort((a, b) => (a.date.getTime() || 0) - (b.date.getTime() || 0));
 
-    state[feedUrl] = seen;
     for (const item of unseen) {
-      const tooOld = isFirstCheck && item.date.getTime() < cutoff;
-      if (tooOld) {
-        seen.push(item.id);
-        continue;
+      const tooOld = isFirstCheck && !(item.date.getTime() >= cutoff);
+      if (!tooOld) {
+        try {
+          await postToDiscord(item);
+        } catch (error) {
+          console.log(`::error::Could not post ${item.link} to Discord: ${error.message}`);
+          process.exitCode = 1;
+          continue;
+        }
+        console.log(`Posted: ${item.title}`);
       }
-      await postToDiscord(item);
-      console.log(`Posted: ${item.title}`);
       seen.push(item.id);
-      // The state file is only written after a post, so the workflow commits only then.
+      state[feedUrl] = seen;
       writeFileSync("feed-state.json", JSON.stringify(state, null, 2) + "\n");
     }
     console.log(`${feedUrl}: ${unseen.length} new item(s)`);

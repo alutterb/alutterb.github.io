@@ -10,11 +10,15 @@ on:
 permissions:
   contents: write
 
+concurrency: blog-feed
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: master
       - run: node scripts/build-feed.mjs
       - name: Commit feed.xml if it changed
         run: |
@@ -23,4 +27,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update feed.xml"
+          git pull --rebase
           git push

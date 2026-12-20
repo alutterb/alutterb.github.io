@@ -4,14 +4,14 @@
   <link href="https://alutterb.github.io/blog.html"/>
   <link rel="self" href="https://alutterb.github.io/feed.xml"/>
   <id>https://alutterb.github.io/blog.html</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-20T12:00:00Z</updated>
   <author><name>Austin Lutterbach</name></author>
   <entry>
     <title>a more targeted approach to game development with ai assistants</title>
     <link href="https://alutterb.github.io/blog.html#post-db09f525-136c-47ee-8a10-54ec6a4f4198"/>
     <id>https://alutterb.github.io/blog.html#post-db09f525-136c-47ee-8a10-54ec6a4f4198</id>
-    <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <updated>2026-12-20T12:00:00Z</updated>
     <author><name>Austin Lutterbach</name></author>
     <content type="text">after trying to build some games with astra 6.3 max, seeing its wonderful capability one-shotting games, I noticed that after the initial prompt (which was very impressively executed), there was a noticeable decline in quality in further changes. I think it makes sense, since Monsieur astra found the local minima in one shot, and then it aggressively operates only in that local minima, which may not be so optimal for surgical changes to narrower aspects of the game. So I am managing the development of a new thing called Grove. All it is is a Godot plugin. How it works is that the initial one shot of an llm is all generated in godot and each object is tied to a particular id so you can do targeted edits to it. For example, I can one shot a horror rpg that mixes love island and fear &amp; hunger with astra 6.3 max. It spits out that game after 30 or so minutes, and each new thing created has its own object id that I can then select and tweak as I see fit (also using an LLM). You can also just do things from scratch and create new objects and edit it them in a targeted manner with natural language. You can think of yourself as the lead game designer, and your agents as the technical staff. This is something I always struggled with when making games, that is, the actual execution of technical ability I sorely lacked. Many good ideas (atleast what I thought to be good) floated in my head but alas they could not be executed! Hopefully this brings people like me closer to make things they enjoy. see the repo here: https://github.com/alutterb/grove</content>
   </entry>
@@ -19,8 +19,8 @@
     <title>a quick note on optimisitc mathematicians</title>
     <link href="https://alutterb.github.io/blog.html#post-affaa942-1fe2-47dd-a600-71d34f239516"/>
     <id>https://alutterb.github.io/blog.html#post-affaa942-1fe2-47dd-a600-71d34f239516</id>
-    <published>2026-12-20T00:00:00Z</published>
-    <updated>2026-12-20T00:00:00Z</updated>
+    <published>2026-12-20T12:00:00Z</published>
+    <updated>2026-12-20T12:00:00Z</updated>
     <author><name>Austin Lutterbach</name></author>
     <content type="text">I do think now is a great time for people who *love* math. We are getting answers to the most elusive problems, and AI can help hobbyists such as myself learn complicated material and ask dumb questions without ridicule. However, I think this may be the worst time for people whose *career* is math, which includes a large intersection of those who love it. Optimistic mathematicians are perhaps too enamored in the new world of math we are about to discover and are blinded to the potential economic instability of their careers. How will they justify funding in the future when majority of work will be done by AI? Will vision alone be enough?</content>
   </entry>
@@ -28,8 +28,8 @@
     <title>Erosion of Academic Prestige</title>
     <link href="https://alutterb.github.io/blog.html#post-d012af97-13cc-4430-9085-011ab3ac30e5"/>
     <id>https://alutterb.github.io/blog.html#post-d012af97-13cc-4430-9085-011ab3ac30e5</id>
-    <published>2026-12-01T00:00:00Z</published>
-    <updated>2026-12-01T00:00:00Z</updated>
+    <published>2026-12-01T12:00:00Z</published>
+    <updated>2026-12-01T12:00:00Z</updated>
     <author><name>Austin Lutterbach</name></author>
     <content type="text">AI can now generate scientific manuscripts. That means a paper no longer shows that a human understood what was written. Research is no longer gated behind years of specialized education. Before the forklift, putting a heavy package on a high shelf took a strong, tall person. Not many people fit that description, so everyone else was impressed when they saw a heavy box sitting up high. &quot;Wow, a really strong, tall person must have done that. I couldn't!&quot;
 
@@ -100,8 +100,8 @@ Perhaps AI amplifies experts in unknown, orthogonal problem spaces and only equa
     <title>Do models see the same sky?</title>
     <link href="https://alutterb.github.io/blog.html#post-c53745ca-d306-45dc-b865-764eb40f13b0"/>
     <id>https://alutterb.github.io/blog.html#post-c53745ca-d306-45dc-b865-764eb40f13b0</id>
-    <published>2026-07-05T00:00:00Z</published>
-    <updated>2026-07-05T00:00:00Z</updated>
+    <published>2026-07-05T12:00:00Z</published>
+    <updated>2026-07-05T12:00:00Z</updated>
     <author><name>Austin Lutterbach</name></author>
     <content type="text">We have begun the journey of doing research in a more mature capacity. This time, we will investigate if representations of models converge to a particular &quot;underlying ideal&quot; using astronomical data. I got lucky and was accepted into SOAR for this project. I also am doubly lucky that a project that isn't necessarily adversarial ML targeted my research taste exactly. Though I still feel like there can be a tie in with adversarial ML andd this work sometime in the future. Onward!</content>
   </entry>
@@ -109,8 +109,8 @@ Perhaps AI amplifies experts in unknown, orthogonal problem spaces and only equa
     <title>still going strong</title>
     <link href="https://alutterb.github.io/blog.html#post-b4465ace-87ae-49c7-9bc5-c0fae83645b7"/>
     <id>https://alutterb.github.io/blog.html#post-b4465ace-87ae-49c7-9bc5-c0fae83645b7</id>
-    <published>2026-06-20T00:00:00Z</published>
-    <updated>2026-06-20T00:00:00Z</updated>
+    <published>2026-06-20T12:00:00Z</published>
+    <updated>2026-06-20T12:00:00Z</updated>
     <author><name>Austin Lutterbach</name></author>
     <content type="text">some potential success with joining a SOAR team is on the horizon. Currently collabing with an old professor of mine as well</content>
   </entry>
@@ -118,8 +118,8 @@ Perhaps AI amplifies experts in unknown, orthogonal problem spaces and only equa
     <title>test</title>
     <link href="https://alutterb.github.io/blog.html#post-acfcd9c2-5aea-4b6c-ba39-2d7851cdc950"/>
     <id>https://alutterb.github.io/blog.html#post-acfcd9c2-5aea-4b6c-ba39-2d7851cdc950</id>
-    <published>2026-05-07T00:00:00Z</published>
-    <updated>2026-05-07T00:00:00Z</updated>
+    <published>2026-05-07T12:00:00Z</published>
+    <updated>2026-05-07T12:00:00Z</updated>
     <author><name>Austin Lutterbach</name></author>
     <content type="text">aaaa</content>
   </entry>
@@ -127,8 +127,8 @@ Perhaps AI amplifies experts in unknown, orthogonal problem spaces and only equa
     <title>Research journey begins</title>
     <link href="https://alutterb.github.io/blog.html#post-58027a85-5c36-418e-8754-0da9cf5c328b"/>
     <id>https://alutterb.github.io/blog.html#post-58027a85-5c36-418e-8754-0da9cf5c328b</id>
-    <published>2026-05-07T00:00:00Z</published>
-    <updated>2026-05-07T00:00:00Z</updated>
+    <published>2026-05-07T12:00:00Z</published>
+    <updated>2026-05-07T12:00:00Z</updated>
     <author><name>Austin Lutterbach</name></author>
     <content type="text">I am following [this guide](https://irregular-rhomboid.github.io/2025/08/15/hitchhikers-guide-to-research.html) and thus have vibe coded the update to my website to do so. We will try to see if there is any value trying to connect topology or differential geometry to adversarial attacks. I'm trying to link these two as I enjoy both of these topics. I really like pure maths. I prefer proofs to experimental data. Let's see what we can do. I'll be doing short writeups on here after my lit review.</content>
   </entry>

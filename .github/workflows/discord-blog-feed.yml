@@ -31,6 +31,7 @@ jobs:
       - name: Commit feed-state.json if it changed
         if: always()
         run: |
+          [ -f feed-state.json ] || exit 0
           git add feed-state.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
