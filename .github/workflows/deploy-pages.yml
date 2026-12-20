@@ -1,6 +1,7 @@
 # Publishes the site to GitHub Pages. It builds feed.xml from research-posts.json
 # first, so the feed is current for every post, whether it arrives by pull request
-# or from the composer's worker. Requires Settings > Pages > Source: GitHub Actions.
+# or from the composer's worker. Requires Settings > Pages > Source: GitHub Actions;
+# after switching the source, run this workflow once from the Actions tab.
 name: Deploy site
 
 on:
