@@ -35,6 +35,12 @@
       "title": "a more targeted approach to game development with ai assistants",
       "date": "2026-12-20",
       "body": "after trying to build some games with astra 6.3 max, seeing its wonderful capability one-shotting games, I noticed that after the initial prompt (which was very impressively executed), there was a noticeable decline in quality in further changes. I think it makes sense, since Monsieur astra found the local minima in one shot, and then it aggressively operates only in that local minima, which may not be so optimal for surgical changes to narrower aspects of the game. So I am managing the development of a new thing called Grove. All it is is a Godot plugin. How it works is that the initial one shot of an llm is all generated in godot and each object is tied to a particular id so you can do targeted edits to it. For example, I can one shot a horror rpg that mixes love island and fear & hunger with astra 6.3 max. It spits out that game after 30 or so minutes, and each new thing created has its own object id that I can then select and tweak as I see fit (also using an LLM). You can also just do things from scratch and create new objects and edit it them in a targeted manner with natural language. You can think of yourself as the lead game designer, and your agents as the technical staff. This is something I always struggled with when making games, that is, the actual execution of technical ability I sorely lacked. Many good ideas (atleast what I thought to be good) floated in my head but alas they could not be executed! Hopefully this brings people like me closer to make things they enjoy. see the repo here: https://github.com/alutterb/grove"
+    },
+    {
+      "id": "affaa942-1fe2-47dd-a600-71d34f239516",
+      "title": "a quick note on optimisitc mathematicians",
+      "date": "2026-12-20",
+      "body": "I do think now is a great time for people who *love* math. We are getting answers to the most elusive problems, and AI can help hobbyists such as myself learn complicated material and ask dumb questions without ridicule. However, I think this may be the worst time for people whose *career* is math, which includes a large intersection of those who love it. Optimistic mathematicians are perhaps too enamored in the new world of math we are about to discover and are blinded to the potential economic instability of their careers. How will they justify funding in the future when majority of work will be done by AI? Will vision alone be enough?"
     }
   ]
 }
