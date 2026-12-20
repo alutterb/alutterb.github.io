@@ -71,7 +71,7 @@ function parseFeed(xml, feedUrl) {
 
   const items = (xml.match(itemPattern) || []).map((item) => {
     const href = itemLink(item, isAtom);
-    const link = URL.canParse(href, feedUrl) ? new URL(href, feedUrl).href : href;
+    const link = href && URL.canParse(href, feedUrl) ? new URL(href, feedUrl).href : href;
     const date = new Date(
       tagText(item, "published") || tagText(item, "pubDate") || tagText(item, "updated")
     );
