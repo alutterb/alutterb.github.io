@@ -1,8 +1,10 @@
 # Shares new blog posts from the feeds listed in feeds.txt to a Discord channel.
 #
 # Setup (site owner):
-#   1. In Discord: Channel > Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL.
-#   2. In GitHub: Settings > Secrets and variables > Actions > New repository secret,
+#   1. Right after merging, in GitHub: Settings > Pages > Build and deployment > Source,
+#      choose "GitHub Actions". The site is then published by deploy-pages.yml, which also builds feed.xml.
+#   2. In Discord: Channel > Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL.
+#   3. In GitHub: Settings > Secrets and variables > Actions > New repository secret,
 #      named DISCORD_WEBHOOK_URL, with the copied URL as its value.
 #
 # GitHub pauses scheduled workflows on a public repository after 60 days without
