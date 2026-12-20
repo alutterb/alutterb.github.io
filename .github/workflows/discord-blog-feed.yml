@@ -1,0 +1,46 @@
+# Shares new blog posts from the feeds listed in feeds.txt to a Discord channel.
+#
+# Setup (site owner):
+#   1. Right after merging, in GitHub: Settings > Pages > Build and deployment > Source,
+#      choose "GitHub Actions". The site is then published by deploy-pages.yml, which also builds feed.xml.
+#      Then run it once (Actions > Deploy site > Run workflow) so feed.xml goes live before the next post.
+#   2. In Discord: Channel > Edit Channel > Integrations > Webhooks > New Webhook > Copy Webhook URL.
+#   3. In GitHub: Settings > Secrets and variables > Actions > New repository secret,
+#      named DISCORD_WEBHOOK_URL, with the copied URL as its value.
+#
+# GitHub pauses scheduled workflows on a public repository after 60 days without
+# repository activity. Re-enable it from the Actions tab if that happens.
+name: Share blog posts to Discord
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: discord-blog-feed
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Post new items
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node scripts/post-feeds.mjs
+      - name: Commit feed-state.json if it changed
+        if: always()
+        run: |
+          [ -f feed-state.json ] || exit 0
+          git add feed-state.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update shared blog feed state"
+          git pull --rebase
+          git push

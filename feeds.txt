@@ -1,0 +1,4 @@
+# Blog feeds shared to the Discord channel. One feed URL (RSS or Atom) per line.
+# To add your blog: open a pull request adding your feed URL below,
+# or send the feed URL to the site owner.
+https://alutterb.github.io/feed.xml
