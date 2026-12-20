@@ -1,5 +1,6 @@
 // Posts new items from the feeds listed in feeds.txt to Discord. Run from the repo root.
-// Items already shared are recorded in feed-state.json so each is posted once.
+// Items shared, rejected by Discord (HTTP 400), or older than FIRST_RUN_DAYS on a feed's first
+// check are recorded in feed-state.json and never tried again; other failures retry next run.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 
