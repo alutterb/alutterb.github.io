@@ -91,70 +91,62 @@
   };
 
   function buildPost(post) {
-    var article = document.createElement("article");
-    article.className = "blog-post";
-    if (post.id) article.id = "post-" + post.id;
+    var details = document.createElement("details");
+    details.className = "blog-post";
+    if (post.id) details.id = "post-" + post.id;
 
-    var titleEl = document.createElement("h3");
+    var summary = document.createElement("summary");
+    summary.className = "blog-post-summary";
+
+    var titleEl = document.createElement("span");
     titleEl.className = "blog-post-title";
     titleEl.textContent = post.title || "Untitled";
 
-    var meta = document.createElement("p");
+    var meta = document.createElement("span");
     meta.className = "blog-post-meta";
     meta.textContent = formatDisplayDate(post.date);
+
+    summary.appendChild(titleEl);
+    summary.appendChild(meta);
 
     var body = document.createElement("div");
     body.className = "blog-post-body prose";
 
-    article.appendChild(titleEl);
-    article.appendChild(meta);
-    article.appendChild(body);
+    details.appendChild(summary);
+    details.appendChild(body);
     renderMarkdown(body, post.body || "");
-    return article;
+    return details;
   }
 
-  // Latest post stays visible; older posts go in the collapsible thread history.
-  function renderFeed(latestEl, historyEl, data) {
+  function renderFeed(listEl, data) {
     var posts = ((data && data.posts) || []).slice();
     posts.sort(comparePosts);
 
-    var details = document.getElementById("research-history");
-    var count = document.getElementById("research-history-count");
-
-    historyEl.innerHTML = "";
+    listEl.innerHTML = "";
     if (!posts.length) {
-      latestEl.innerHTML = '<p class="blog-empty">No posts yet.</p>';
-      if (details) details.hidden = true;
+      listEl.innerHTML = '<p class="blog-empty">No posts yet.</p>';
       return;
     }
 
-    latestEl.innerHTML = "";
-    latestEl.appendChild(buildPost(posts[0]));
-
-    var older = posts.slice(1);
-    older.forEach(function (post) {
-      historyEl.appendChild(buildPost(post));
+    posts.forEach(function (post) {
+      listEl.appendChild(buildPost(post));
     });
-    if (count) count.textContent = "(" + older.length + " older post" + (older.length === 1 ? "" : "s") + ")";
-    if (details) details.hidden = !older.length;
     openForHash();
   }
 
-  // Deep links like #post-<id> to an older post should expand the history.
+  // Deep links like #post-<id> should expand that post and scroll to it.
   function openForHash() {
-    var details = document.getElementById("research-history");
-    if (!details || !location.hash) return;
+    if (!location.hash) return;
     var target = document.getElementById(location.hash.slice(1));
-    if (target && details.contains(target)) {
-      details.open = true;
+    if (target && target.tagName === "DETAILS") {
+      target.open = true;
       target.scrollIntoView();
     }
   }
 
   function loadPosts(done) {
-    var latest = document.getElementById("research-latest");
-    var history = document.getElementById("research-posts");
-    if (!latest || !history) return;
+    var listEl = document.getElementById("research-posts");
+    if (!listEl) return;
 
     fetch("research-posts.json", { cache: "no-store" })
       .then(function (res) {
@@ -162,11 +154,11 @@
         return res.json();
       })
       .then(function (data) {
-        renderFeed(latest, history, data);
+        renderFeed(listEl, data);
         if (typeof done === "function") done(null, data);
       })
       .catch(function (err) {
-        latest.innerHTML =
+        listEl.innerHTML =
           '<p class="blog-error">Could not load posts (' + String(err.message || err) + ").</p>";
         if (typeof done === "function") done(err);
       });

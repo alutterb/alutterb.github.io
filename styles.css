@@ -512,13 +512,11 @@ html {
 #wrapper > section {
     scroll-margin-top: 12px;
 }
-.thread-history,
 .feed-composer-details,
 .loop-project,
 .loop-history {
     margin-top: 16px;
 }
-.thread-history > summary,
 .feed-composer-details > summary,
 .loop-project > summary,
 .loop-history > summary {
@@ -529,22 +527,42 @@ html {
     border: 3px outset #7FCCFF;
     background: linear-gradient(180deg, #e8f8ff 0%, #c8ecff 100%);
 }
-.thread-history > summary:hover,
 .feed-composer-details > summary:hover,
 .loop-project > summary:hover,
 .loop-history > summary:hover {
     background: linear-gradient(180deg, #f4fcff 0%, #d8f2ff 100%);
 }
-.thread-history[open] > summary,
 .feed-composer-details[open] > summary,
 .loop-project[open] > summary,
 .loop-history[open] > summary {
     border-style: inset;
     margin-bottom: 14px;
 }
-.thread-history > .blog-posts {
-    padding-left: 12px;
-    border-left: 3px dotted #7FCCFF;
+
+.blog-post-summary {
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+}
+.blog-post-summary .blog-post-title {
+    font-weight: bold;
+    color: #0066CC;
+}
+.blog-post-summary .blog-post-title::before {
+    content: "\25B8\00a0";
+}
+.blog-post[open] > .blog-post-summary .blog-post-title::before {
+    content: "\25BE\00a0";
+}
+.blog-post-summary .blog-post-meta {
+    font-size: 0.9em;
+    color: #555;
+}
+.blog-post[open] > .blog-post-summary {
+    margin-bottom: 12px;
 }
 
 /* Research loop timeline (research-loop.html) */
