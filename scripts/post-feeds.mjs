@@ -54,14 +54,15 @@ function itemLink(item, isAtom) {
 
 // Text of the first <tag> on one line. RSS fields may hold HTML; Atom fields hold HTML only with type="html" or "xhtml".
 function plainText(xml, tag, isAtom) {
-  const text = tagText(xml, tag);
-  const openTag = xml.match(new RegExp(`<${tag}(?:\\s[^>]*)?>`));
-  const isHtml = !isAtom || /\btype=("|')x?html\1/.test(openTag ? openTag[0] : "");
-  return (isHtml ? decodeEntities(text.replace(/<[^>]*>/g, " ")) : text).replace(/\s+/g, " ").trim();
+  const match = xml.match(new RegExp(`<${tag}(\\s[^>]*)?>([\\s\\S]*?)</${tag}>`));
+  if (!match) return "";
+  const type = isAtom ? (match[1] || "").match(/\btype=("|')(x?html)\1/)?.[2] : "html";
+  const text = type === "xhtml" ? match[2] : tagText(xml, tag);
+  return (type ? decodeEntities(text.replace(/<[^>]*>/g, " ")) : text).replace(/\s+/g, " ").trim();
 }
 
 // Handles RSS 2.0 (<item>) and Atom (<entry>).
-function parseFeed(xml) {
+function parseFeed(xml, feedUrl) {
   const isAtom = xml.includes("<entry");
   const itemTag = isAtom ? "entry" : "item";
   const itemPattern = new RegExp(`<${itemTag}[\\s>][\\s\\S]*?</${itemTag}>`, "g");
@@ -69,7 +70,8 @@ function parseFeed(xml) {
   const feedTitle = plainText(feedHead, "title", isAtom);
 
   const items = (xml.match(itemPattern) || []).map((item) => {
-    const link = itemLink(item, isAtom);
+    const href = itemLink(item, isAtom);
+    const link = URL.canParse(href, feedUrl) ? new URL(href, feedUrl).href : href;
     const date = new Date(
       tagText(item, "published") || tagText(item, "pubDate") || tagText(item, "updated")
     );
@@ -93,7 +95,7 @@ async function postToDiscord(item) {
   const embed = {
     title: item.title.slice(0, 256),
     url: item.link,
-    author: item.author ? { name: item.author } : undefined,
+    author: item.author ? { name: item.author.slice(0, 256) } : undefined,
     description: item.summary,
     timestamp: isNaN(item.date) ? undefined : item.date.toISOString(),
   };
@@ -104,7 +106,7 @@ async function postToDiscord(item) {
     body: JSON.stringify({ embeds: [embed], allowed_mentions: { parse: [] } }),
   });
   if (!response.ok) {
-    throw new Error(`Discord webhook returned ${response.status}`);
+    throw new Error(`Discord webhook returned ${response.status}`, { cause: response.status });
   }
 }
 
@@ -114,7 +116,7 @@ for (const feedUrl of feedUrls) {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    const items = parseFeed(await response.text());
+    const items = parseFeed(await response.text(), feedUrl);
     if (items.length === 0) {
       throw new Error("no items found in feed");
     }
@@ -130,12 +132,12 @@ for (const feedUrl of feedUrls) {
       if (!tooOld) {
         try {
           await postToDiscord(item);
+          console.log(`Posted: ${item.title}`);
         } catch (error) {
           console.log(`::error::Could not post ${item.link} to Discord: ${error.message}`);
           process.exitCode = 1;
-          continue;
+          if (error.cause !== 400) continue;
         }
-        console.log(`Posted: ${item.title}`);
       }
       seen.push(item.id);
       state[feedUrl] = seen;
