@@ -551,6 +551,12 @@ html {
     font-weight: bold;
     color: #0066CC;
 }
+.blog-post-summary .blog-post-title::before {
+    content: "\25B8\00a0";
+}
+.blog-post[open] > .blog-post-summary .blog-post-title::before {
+    content: "\25BE\00a0";
+}
 .blog-post-summary .blog-post-meta {
     font-size: 0.9em;
     color: #555;
